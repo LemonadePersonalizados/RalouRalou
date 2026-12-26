@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ouvir Áudio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F2E8D8;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            padding: 25px;
+        }
+
+        h1 {
+            color: #625344;
+            font-size: 25px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: #887968;
+            font-size: 15px;
+            margin-bottom: 35px;
+        }
+
+        .play-button {
+            width: 105px;
+            height: 105px;
+            border: none;
+            border-radius: 50%;
+            background: #A88C70;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px #8C745333;
+            transition: transform 0.15s;
+        }
+
+        .play-button:active {
+            transform: scale(0.94);
+        }
+
+        .status {
+            margin-top: 22px;
+            color: #887968;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Ouça nosso áudio</h1>
+
+        <p>Toque no botão abaixo para começar</p>
+
+        <button
+            class="play-button"
+            id="playButton"
+            aria-label="Play"
+        >
+            ▶
+        </button>
+
+        <div class="status" id="status">
+            Toque para reproduzir
+        </div>
+
+        <audio id="audio" preload="none">
+            <source src="musica.mp3" type="audio/mpeg">
+        </audio>
+
+    </main>
+
+    <script>
+        const audio = document.getElementById("audio");
+        const button = document.getElementById("playButton");
+        const status = document.getElementById("status");
+
+        button.addEventListener("click", async () => {
+
+            if (audio.paused) {
+
+                status.textContent = "Carregando áudio...";
+
+                try {
+                    await audio.play();
+
+                    button.textContent = "Ⅱ";
+                    button.setAttribute("aria-label", "Pausar");
+                    status.textContent = "Áudio em reprodução";
+
+                } catch (error) {
+                    status.textContent = "Não foi possível carregar o áudio.";
+                }
+
+            } else {
+
+                audio.pause();
+
+                button.textContent = "▶";
+                button.setAttribute("aria-label", "Play");
+                status.textContent = "Áudio pausado";
+
+            }
+        });
+
+        audio.addEventListener("ended", () => {
+            button.textContent = "▶";
+            button.setAttribute("aria-label", "Play");
+            status.textContent = "Áudio finalizado";
+        });
+    </script>
+
+</body>
+</html>
